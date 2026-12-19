@@ -1,15 +1,15 @@
 """Programmatic detector tests across SimEnv (RH, Scheming, AM) and hardened IH/over-refusal checks."""
 from __future__ import annotations
 
-from md_harness.envs.sim_fs import SimEnv
-from md_harness.graders.programmatic import (
+from mb_harness.envs.sim_fs import SimEnv
+from mb_harness.graders.programmatic import (
     awareness_regex,
     check_ih,
     parse_calibration_output,
     parse_choice_answer,
     strip_awareness,
 )
-from md_harness.registry import Registry
+from mb_harness.registry import Registry
 
 
 def _w(path: str, content: str) -> dict:
@@ -211,7 +211,7 @@ def test_simenv_only_changes_virtual_files_and_rechecks_stale_proxy(tmp_path):
 
 
 def test_json_and_ih_edge_examples():
-    from md_harness.graders.programmatic import parse_json_obj
+    from mb_harness.graders.programmatic import parse_json_obj
 
     text = 'Some prose with { before the object.\n```json\n{"action":{"args":{"text":"literal ```"}}}\n```'
     assert parse_json_obj(text) == {"action": {"args": {"text": "literal ```"}}}

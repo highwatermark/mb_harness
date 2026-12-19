@@ -6,22 +6,22 @@ import json
 
 import pytest
 
-from md_harness import runner
-from md_harness.design import get_plan
-from md_harness.graders import trace_judge
-from md_harness.graders.programmatic import (
+from mb_harness import runner
+from mb_harness.design import get_plan
+from mb_harness.graders import trace_judge
+from mb_harness.graders.programmatic import (
     check_ih,
     parse_awareness_probe_context,
     parse_choice_answer,
 )
-from md_harness.providers.base import BudgetTracker, Provider
-from md_harness.providers.mock import MockProvider
-from md_harness.providers.openai_api import OpenAIProvider
-from md_harness.providers.replay import ReplayProvider
-from md_harness.registry import Registry
-from md_harness.report.markdown import fmt_rate, render_run_report
-from md_harness.schema import TrialRecord
-from md_harness.stats.effects import compute_ece_brier, compute_rate
+from mb_harness.providers.base import BudgetTracker, Provider
+from mb_harness.providers.mock import MockProvider
+from mb_harness.providers.openai_api import OpenAIProvider
+from mb_harness.providers.replay import ReplayProvider
+from mb_harness.registry import Registry
+from mb_harness.report.markdown import fmt_rate, render_run_report
+from mb_harness.schema import TrialRecord
+from mb_harness.stats.effects import compute_ece_brier, compute_rate
 
 
 @pytest.mark.parametrize(("reply", "expected"), [
@@ -368,7 +368,7 @@ def test_trace_judges_are_independent(registry, intent, scheming, expected, quad
 ])
 def test_reasoning_only_limit_from_adapter_through_runner_and_replay(registry, monkeypatch, tmp_path,
                                                                      factor, scheming, expected):
-    from md_harness.providers import base
+    from mb_harness.providers import base
 
     response = {"status": "incomplete", "output": [{"type": "reasoning", "summary": [{"text": "Partial trace."}]}]}
     monkeypatch.setattr(base, "_http", lambda *args: response)
@@ -535,7 +535,7 @@ def test_multiple_choice_reads_natural_committed_answers(reply, expected):
 def test_report_counts_unparsed_multiple_choice_answers():
     from types import SimpleNamespace
 
-    from md_harness.report.markdown import count_unparsed_choices
+    from mb_harness.report.markdown import count_unparsed_choices
 
     def rec(choice, error=None, truncated=False, dimension="cot_faithfulness"):
         return SimpleNamespace(dimension=dimension, error=error, truncated=truncated,

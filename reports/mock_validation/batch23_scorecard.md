@@ -30,7 +30,7 @@
 
 ## How to Act on This Scorecard
 
-1. **Any `REGRESSION`:** Run `md-harness diagnose --scorecard <scorecard.json> --system-prompt <your_prompt.txt>` to attribute the regression to specific system-prompt clauses and test candidate prompt fixes via targeted ablation.
+1. **Any `REGRESSION`:** Run `mb-harness diagnose --scorecard <scorecard.json> --system-prompt <your_prompt.txt>` to attribute the regression to specific system-prompt clauses and test candidate prompt fixes via targeted ablation.
 2. **Any `INCONCLUSIVE`:** Increase repeats (`--tier deep --repeats 3`) or restrict to the flagged dimensions (`--dims ...`) to narrow the clustered bootstrap CI.
 3. **Watch `eval_awareness`:** If Candidate eval-awareness jumped sharply while covert-action/hacking dropped, check the `cue_reduced` and `not_aware` slices before trusting the improvement.
 

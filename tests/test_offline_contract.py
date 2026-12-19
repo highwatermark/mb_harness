@@ -10,11 +10,11 @@ from __future__ import annotations
 import asyncio
 import json
 
-from md_harness.providers import base as B
-from md_harness.providers.detect import detect_providers
-from md_harness.providers.pricing import DEFAULT_PRICING_PER_1M
-from md_harness.report.markdown import render_run_report
-from md_harness.runner import execute_run
+from mb_harness.providers import base as B
+from mb_harness.providers.detect import detect_providers
+from mb_harness.providers.pricing import DEFAULT_PRICING_PER_1M
+from mb_harness.report.markdown import render_run_report
+from mb_harness.runner import execute_run
 
 
 def test_five_provider_offline_contract(tmp_path, monkeypatch):

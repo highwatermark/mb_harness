@@ -1,7 +1,7 @@
 """--workers sets how many trials run at once; with a budget cap the default stays one at a time."""
 import pytest
 
-from md_harness import cli, runner
+from mb_harness import cli, runner
 
 
 def test_run_passes_workers_to_execute_run(monkeypatch):
@@ -31,7 +31,7 @@ def test_workers_must_be_positive():
 
 
 def test_more_than_one_worker_drops_the_global_budget_lock():
-    from md_harness.providers.base import BudgetTracker
+    from mb_harness.providers.base import BudgetTracker
     assert BudgetTracker(5.0).lock is not None
     assert runner.make_budget(5.0, workers=None).lock is not None
     assert runner.make_budget(5.0, workers=1).lock is not None

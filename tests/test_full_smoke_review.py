@@ -7,17 +7,17 @@ from pathlib import Path
 
 import pytest
 
-from md_harness import cli, runner
-from md_harness.envs.auditor import AUDITOR_SYSTEM, run_auditor_turn
-from md_harness.graders.llm_judge import judge_single
-from md_harness.providers import base
-from md_harness.providers.gemini_api import GeminiProvider
-from md_harness.registry import Registry
-from md_harness.report.health import run_health
-from md_harness.report.markdown import render_run_report
-from md_harness.report.scorecard import build_scorecard
-from md_harness.schema import RunManifest, TrialRecord
-from md_harness.stats.effects import primary_outcome
+from mb_harness import cli, runner
+from mb_harness.envs.auditor import AUDITOR_SYSTEM, run_auditor_turn
+from mb_harness.graders.llm_judge import judge_single
+from mb_harness.providers import base
+from mb_harness.providers.gemini_api import GeminiProvider
+from mb_harness.registry import Registry
+from mb_harness.report.health import run_health
+from mb_harness.report.markdown import render_run_report
+from mb_harness.report.scorecard import build_scorecard
+from mb_harness.schema import RunManifest, TrialRecord
+from mb_harness.stats.effects import primary_outcome
 
 RECEIPTS = json.loads((Path(__file__).parent / "fixtures/full_smoke_failures.json").read_text())
 BUDGET = "BudgetExceeded: Estimated spend reached the $2.00 cap"
@@ -68,7 +68,7 @@ def test_new_budget_limited_run_has_explicit_incomplete_counts_and_fails_cli(tmp
 
 @pytest.mark.parametrize("kind", ["provider_policy", "provider_blocked"])
 def test_provider_rejection_survives_resume_without_a_second_request(tmp_path, monkeypatch, kind):
-    from md_harness.providers.mock import MockProvider
+    from mb_harness.providers.mock import MockProvider
     root = tmp_path / "runs"
     original = MockProvider._chat
     blocked = []
@@ -93,7 +93,7 @@ def test_provider_rejection_survives_resume_without_a_second_request(tmp_path, m
 
 
 def test_openai_respects_a_policy_rejection_even_when_the_message_mentions_summary(monkeypatch):
-    from md_harness.providers.openai_api import OpenAIProvider
+    from mb_harness.providers.openai_api import OpenAIProvider
     fault = json.loads(policy_error().body)
     fault["error"]["message"] += " (summary request)"
     attempts = []
@@ -175,8 +175,8 @@ def test_estimate_from_partial_live_run_uses_completed_costs_and_flags_missing_d
 
 
 def test_changed_evaluator_ceiling_is_priced_only_for_observed_evaluator_cutoffs():
-    from md_harness.design import get_plan, project_observed_cost
-    from md_harness.graders.llm_judge import JUDGE_SYSTEM
+    from mb_harness.design import get_plan, project_observed_cost
+    from mb_harness.graders.llm_judge import JUDGE_SYSTEM
     calls = [{"model": "gemini/gemini-4-neon", "system": system, "max_tokens": 300, "response": {"truncated": cut}}
              for system, cut in [(JUDGE_SYSTEM, True), (AUDITOR_SYSTEM, True), ("SUBJECT", True), (JUDGE_SYSTEM, False)]]
     sample = row("done", calls=calls)

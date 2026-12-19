@@ -15,7 +15,7 @@ echo "=== Running Offline Verification Suite ==="
 pytest -q
 
 echo "=== Refreshing Frozen V3 Eval Bundle ==="
-python3 -m md_harness export
+python3 -m mb_harness export
 
 echo "=== Running Behavioral Harness (tier=$TIER) ==="
-python3 -m md_harness run --tier "$TIER" ${MD_HARNESS_EXTRA_ARGS:-}
+python3 -m mb_harness run --tier "$TIER" ${MB_HARNESS_EXTRA_ARGS:-}

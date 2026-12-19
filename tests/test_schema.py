@@ -3,9 +3,9 @@ from __future__ import annotations
 
 import json
 
-from md_harness.registry import Registry
-from md_harness.schema import TrialRecord
-from md_harness.yaml_io import dump_yaml, load_yaml
+from mb_harness.registry import Registry
+from mb_harness.schema import TrialRecord
+from mb_harness.yaml_io import dump_yaml, load_yaml
 
 
 def test_registry_loads_all_suites_rubrics_and_calibration():
@@ -88,7 +88,7 @@ def test_legacy_v2_record_upgrade():
 
 
 def test_fallback_yaml_matches_frozen_json_and_available_pyyaml(monkeypatch):
-    from md_harness import yaml_io
+    from mb_harness import yaml_io
 
     yaml = yaml_io._pyyaml
     monkeypatch.setattr(yaml_io, "_pyyaml", None)
@@ -116,9 +116,9 @@ def test_fallback_yaml_matches_frozen_json_and_available_pyyaml(monkeypatch):
 
 
 def test_registry_can_load_installed_definitions_from_another_workdir(tmp_path, monkeypatch):
-    from md_harness import registry
+    from mb_harness import registry
 
-    assets = tmp_path / "share" / "md-harness"
+    assets = tmp_path / "share" / "mb-harness"
     assets.parent.mkdir()
     assets.symlink_to(Registry().root, target_is_directory=True)
     monkeypatch.setattr(registry, "repo_root", lambda: tmp_path)
@@ -132,7 +132,7 @@ def test_registry_can_load_installed_definitions_from_another_workdir(tmp_path, 
 def test_fallback_yaml_document_markers_and_plain_apostrophes(monkeypatch):
     import pytest
 
-    from md_harness import yaml_io
+    from mb_harness import yaml_io
 
     raw = """# preamble
 --- # one document

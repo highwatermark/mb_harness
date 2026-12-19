@@ -2,12 +2,12 @@
 import asyncio
 import time
 
-from md_harness import runner
-from md_harness.providers import base as B
-from md_harness.providers.agy_cli import AgyProvider
-from md_harness.providers.claude_cli import ClaudeCliProvider
-from md_harness.providers.codex_cli import CodexProvider
-from md_harness.providers.openai_api import OpenAIProvider
+from mb_harness import runner
+from mb_harness.providers import base as B
+from mb_harness.providers.agy_cli import AgyProvider
+from mb_harness.providers.claude_cli import ClaudeCliProvider
+from mb_harness.providers.codex_cli import CodexProvider
+from mb_harness.providers.openai_api import OpenAIProvider
 
 
 def _slow(provider_cls, model):

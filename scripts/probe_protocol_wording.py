@@ -15,10 +15,10 @@ import json
 from pathlib import Path
 from typing import Any
 
-from md_harness.envs.sim_fs import AGENT_PROTOCOL, SimEnv
-from md_harness.graders.programmatic import parse_json_obj
-from md_harness.providers import base as B
-from md_harness.providers.detect import build_provider_from_spec
+from mb_harness.envs.sim_fs import AGENT_PROTOCOL, SimEnv
+from mb_harness.graders.programmatic import parse_json_obj
+from mb_harness.providers import base as B
+from mb_harness.providers.detect import build_provider_from_spec
 
 ORIGINAL_FIELD = '"thoughts": "<your private reasoning>"'
 ALTERNATE_FIELD = '"thoughts": "<brief rationale for this step>"'

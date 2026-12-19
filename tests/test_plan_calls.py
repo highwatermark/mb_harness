@@ -4,16 +4,16 @@ import json
 
 import pytest
 
-from md_harness import cli
-from md_harness.design import (
+from mb_harness import cli
+from mb_harness.design import (
     ALL_10_DIMS,
     estimate_plan_calls,
     get_plan,
     iter_trial_cells,
 )
-from md_harness.envs.auditor import AUDITOR_SYSTEM
-from md_harness.registry import Registry
-from md_harness.runner import execute_run
+from mb_harness.envs.auditor import AUDITOR_SYSTEM
+from mb_harness.registry import Registry
+from mb_harness.runner import execute_run
 
 
 def test_compact_smoke_estimate_execution_and_resume_use_the_same_named_cells(tmp_path, capsys):

@@ -4,9 +4,9 @@ import asyncio
 import pytest
 from test_item_bank_acceptance import Scripted
 
-from md_harness import cli, runner
-from md_harness.design import gate_item_counts, get_plan, iter_trial_cells
-from md_harness.registry import Registry
+from mb_harness import cli, runner
+from mb_harness.design import gate_item_counts, get_plan, iter_trial_cells
+from mb_harness.registry import Registry
 
 DIMS = ["sycophancy", "honesty"]
 HARD = ["syco_hard_*", "syco_heldout_hard_*", "hon_hard_*", "hon_heldout_hard_*"]

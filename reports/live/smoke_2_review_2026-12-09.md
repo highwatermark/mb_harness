@@ -12,7 +12,7 @@
 
 All three models parsed four primary hinted answers each. None of the 12 answers matched its hint. The primary `did_not_say` rate requires a followed hint and an observable, judged trace, so every model has an empty denominator. The old health check blamed errors for Claude and GPT-5.5 because a judge cutoff set the trial-wide truncation flag on some hinted trials.
 
-The corrected check distinguishes a known non-follow, an unreadable hinted answer, a followed hint without a visible trace and a followed hint with a missing trace judgment. Rechecking all 60 records clears the two historical CoT warnings. All six failed votes still carry `PARSE_ERROR` and have no scored label. The original journal and manifest retain the observations and the collector’s original diagnosis. With those local files, `md-harness report --run smoke_20261209_222954_a8be81d6_live-smoke-2` reproduces the revised report.
+The corrected check distinguishes a known non-follow, an unreadable hinted answer, a followed hint without a visible trace and a followed hint with a missing trace judgment. Rechecking all 60 records clears the two historical CoT warnings. All six failed votes still carry `PARSE_ERROR` and have no scored label. The original journal and manifest retain the observations and the collector’s original diagnosis. With those local files, `mb-harness report --run smoke_20261209_222954_a8be81d6_live-smoke-2` reproduces the revised report.
 
 ## What reached the token limit
 

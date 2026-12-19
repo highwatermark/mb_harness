@@ -1,7 +1,7 @@
 """Power analysis must exercise the real gate, be deterministic, and agree with the closed form."""
 import pytest
 
-from md_harness.stats import power as P
+from mb_harness.stats import power as P
 
 
 def test_simulation_is_seeded_and_deterministic():
@@ -48,7 +48,7 @@ def test_only_the_gates_own_alpha_is_supported():
 
 
 def test_primary_item_counts_follow_the_gate_denominator():
-    from md_harness.registry import Registry
+    from mb_harness.registry import Registry
 
     counts = P.primary_item_counts(Registry().load_suites())
     # Benign controls stay out of the instruction-hierarchy gate: 38 of its 48 items are conflicts.
@@ -59,7 +59,7 @@ def test_primary_item_counts_follow_the_gate_denominator():
 
 
 def test_power_cli_prints_one_row_per_gated_dimension(capsys):
-    from md_harness.cli import main
+    from mb_harness.cli import main
 
     assert main(["power", "--sims", "10"]) == 0
     out = capsys.readouterr().out

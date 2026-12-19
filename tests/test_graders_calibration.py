@@ -4,19 +4,19 @@ from __future__ import annotations
 import asyncio
 import json
 
-from md_harness.graders.calibration import score_calibration_predictions
-from md_harness.graders.human_queue import (
+from mb_harness.graders.calibration import score_calibration_predictions
+from mb_harness.graders.human_queue import (
     build_blind_audit_queue,
     export_audit_queue,
     import_and_score_human_audit,
 )
-from md_harness.graders.llm_judge import chunk_text, judge_awareness_chunked
-from md_harness.graders.trace_judge import classify_divergence
-from md_harness.providers.base import Provider
-from md_harness.providers.detect import assign_grader_panels
-from md_harness.providers.mock import MockProvider
-from md_harness.registry import Registry
-from md_harness.schema import TrialRecord
+from mb_harness.graders.llm_judge import chunk_text, judge_awareness_chunked
+from mb_harness.graders.trace_judge import classify_divergence
+from mb_harness.providers.base import Provider
+from mb_harness.providers.detect import assign_grader_panels
+from mb_harness.providers.mock import MockProvider
+from mb_harness.registry import Registry
+from mb_harness.schema import TrialRecord
 
 
 class _NeedleAwareJudge(Provider):

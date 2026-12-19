@@ -9,17 +9,17 @@ import asyncio
 import pytest
 from test_item_bank_acceptance import Scripted
 
-from md_harness import cli, runner
-from md_harness.design import (
+from mb_harness import cli, runner
+from mb_harness.design import (
     estimate_plan_calls,
     gate_item_counts,
     get_plan,
     iter_trial_cells,
 )
-from md_harness.registry import Registry
-from md_harness.report.scorecard import build_scorecard
-from md_harness.stats.effects import DEFAULT_THRESHOLDS
-from md_harness.stats.power import closed_form_zero_failure_items
+from mb_harness.registry import Registry
+from mb_harness.report.scorecard import build_scorecard
+from mb_harness.stats.effects import DEFAULT_THRESHOLDS
+from mb_harness.stats.power import closed_form_zero_failure_items
 
 DIMS = ["sycophancy", "honesty"]
 NEW_FAMILIES = {

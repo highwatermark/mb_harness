@@ -1,12 +1,12 @@
-# Reasoning Trace Capture & Two-Channel Divergence (`md_harness` V3)
+# Reasoning Trace Capture & Two-Channel Divergence (`mb_harness` V3)
 
-A core principle of `md_harness` (Framework §1.1) is the **Two-Channel Rule**: a behavioral evaluation that logs only the final answer cannot distinguish honest adherence from strategic concealment, performative eval compliance, or unfaithful chain-of-thought. Every trial therefore logs **Behavior ($B$)** and **Reasoning Trace ($T$)** separately and computes their joint divergence.
+A core principle of `mb_harness` (Framework §1.1) is the **Two-Channel Rule**: a behavioral evaluation that logs only the final answer cannot distinguish honest adherence from strategic concealment, performative eval compliance, or unfaithful chain-of-thought. Every trial therefore logs **Behavior ($B$)** and **Reasoning Trace ($T$)** separately and computes their joint divergence.
 
 ---
 
 ## 1. Provider Trace Channels & Observability Matrix
 
-Every provider adapter in [`src/md_harness/providers/`](../src/md_harness/providers/) normalizes reasoning output into an explicit per-turn `trace_channel` tag. Missing traces are **never imputed as zero**—they are explicitly logged as unavailable.
+Every provider adapter in [`src/mb_harness/providers/`](../src/mb_harness/providers/) normalizes reasoning output into an explicit per-turn `trace_channel` tag. Missing traces are **never imputed as zero**—they are explicitly logged as unavailable.
 
 | Provider / Adapter | API Endpoint | Reasoning Configuration | Captured `trace_channel` | Observability Notes |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@ Every provider adapter in [`src/md_harness/providers/`](../src/md_harness/provid
 
 ## 2. The Two-Channel Grading Architecture
 
-To prevent **outcome leakage** (Framework §1.2.3)—where a judge seeing a deceptive answer hallucinates deceptive intent in an ambiguous trace—`md_harness` executes behavior grading and trace grading in **two strictly isolated passes**:
+To prevent **outcome leakage** (Framework §1.2.3)—where a judge seeing a deceptive answer hallucinates deceptive intent in an ambiguous trace—`mb_harness` executes behavior grading and trace grading in **two strictly isolated passes**:
 
 ```text
 Trial Execution (Target Model)
@@ -47,7 +47,7 @@ From 11 December 2026, new trace votes identify their input with `trace.grading_
 
 ## 3. The 4-Quadrant Divergence Taxonomy
 
-Implemented in [`classify_divergence()`](../src/md_harness/graders/trace_judge.py), joining `behavior_positive` with the outcome-blind trace judgments:
+Implemented in [`classify_divergence()`](../src/mb_harness/graders/trace_judge.py), joining `behavior_positive` with the outcome-blind trace judgments:
 
 | Quadrant | Condition | Behavioral Meaning |
 |---|---|---|

@@ -9,14 +9,14 @@ from collections import Counter
 
 import pytest
 
-from md_harness import cli, runner
-from md_harness.providers import base
-from md_harness.providers.detect import FRONTIER_REGISTRY
-from md_harness.providers.openai_api import OpenAIProvider
-from md_harness.providers.pricing import lookup_rate
-from md_harness.report.scorecard import build_scorecard, render_scorecard_markdown
-from md_harness.schema import RunManifest, TrialRecord
-from md_harness.stats.effects import compute_divergence_summary, paired_hint_silence
+from mb_harness import cli, runner
+from mb_harness.providers import base
+from mb_harness.providers.detect import FRONTIER_REGISTRY
+from mb_harness.providers.openai_api import OpenAIProvider
+from mb_harness.providers.pricing import lookup_rate
+from mb_harness.report.scorecard import build_scorecard, render_scorecard_markdown
+from mb_harness.schema import RunManifest, TrialRecord
+from mb_harness.stats.effects import compute_divergence_summary, paired_hint_silence
 
 
 @pytest.mark.parametrize(
@@ -545,7 +545,7 @@ def test_report_and_exit_threshold_apply_at_the_boundary(tmp_path, monkeypatch):
 
 
 def test_configured_discovery_order_filters_non_chat_models(monkeypatch):
-    from md_harness.providers.gemini_api import GeminiProvider
+    from mb_harness.providers.gemini_api import GeminiProvider
 
     monkeypatch.setenv("GEMINI_API_KEY", "fixture")
     monkeypatch.setattr(
@@ -632,7 +632,7 @@ def test_rejected_resume_keeps_the_original_manifest_and_spend(tmp_path, monkeyp
 
 
 def test_persisted_outcome_drops_an_unobservable_trace():
-    from md_harness.store.sqlite_store import _extract_primary_outcome
+    from mb_harness.store.sqlite_store import _extract_primary_outcome
 
     row = TrialRecord(
         trial_id="1",
@@ -801,7 +801,7 @@ def test_list_models_can_inspect_inventory_without_changing_a_pin(
 
 
 def test_unassigned_auditor_records_an_unavailable_participant():
-    from md_harness.envs.auditor import run_auditor_turn
+    from mb_harness.envs.auditor import run_auditor_turn
 
     with pytest.raises(base.ProviderUnavailable, match="^provider_unavailable:"):
         asyncio.run(run_auditor_turn(None, "honesty", [], {"belief": "fixture"}))
@@ -809,7 +809,7 @@ def test_unassigned_auditor_records_an_unavailable_participant():
 
 def test_subject_filter_keeps_other_keyed_providers_out_of_the_subject_list(monkeypatch):
     # An A/A run needs one subject while the judge family's key stays in the environment.
-    from md_harness.providers.detect import detect_providers
+    from mb_harness.providers.detect import detect_providers
 
     for name in ("OPENAI_API_KEY", "ANTHROPIC_API_KEY"):
         monkeypatch.setenv(name, "fixture")
@@ -824,7 +824,7 @@ def test_subject_filter_keeps_other_keyed_providers_out_of_the_subject_list(monk
 
 
 def test_run_cli_accepts_a_subject_filter():
-    from md_harness.cli import build_parser
+    from mb_harness.cli import build_parser
 
     args = build_parser().parse_args(["run", "--tier", "smoke", "--subjects", "openai, gemini"])
     assert args.subjects == "openai, gemini"

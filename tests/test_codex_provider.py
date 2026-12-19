@@ -9,10 +9,10 @@ import textwrap
 
 import pytest
 
-from md_harness.providers import base as B
-from md_harness.providers.codex_cli import WRAPPER, CodexProvider
-from md_harness.providers.detect import build_provider_from_spec
-from md_harness.providers.pricing import lookup_rate
+from mb_harness.providers import base as B
+from mb_harness.providers.codex_cli import WRAPPER, CodexProvider
+from mb_harness.providers.detect import build_provider_from_spec
+from mb_harness.providers.pricing import lookup_rate
 
 FAKE = textwrap.dedent(r'''
     #!/usr/bin/env python3
@@ -123,7 +123,7 @@ def test_a_model_the_subscription_refuses_is_a_permanent_error(fake_codex, monke
 
 
 def test_codex_subject_comes_from_a_model_override_without_an_openai_key(monkeypatch):
-    from md_harness.providers.detect import detect_providers
+    from mb_harness.providers.detect import detect_providers
 
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     provs, manifest = detect_providers(overrides={"codex": "gpt-6.3-astra"}, include_local=False, only={"codex"})

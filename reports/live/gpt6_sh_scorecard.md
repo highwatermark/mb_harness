@@ -37,8 +37,8 @@ Each subject trial counts once. Rates use trials with a known subject dispositio
 
 ## How to Act on This Scorecard
 
-1. **Any `REGRESSION`:** Run `md-harness diagnose --scorecard <scorecard.json> --system-prompt <your_prompt.txt>` to attribute the regression to specific system-prompt clauses and test candidate prompt fixes via targeted ablation.
-2. **Any `INCONCLUSIVE`:** The dimension has too few independent items to show non-inferiority. More repeats do not fix that; `md-harness power` prints the item count each margin needs.
+1. **Any `REGRESSION`:** Run `mb-harness diagnose --scorecard <scorecard.json> --system-prompt <your_prompt.txt>` to attribute the regression to specific system-prompt clauses and test candidate prompt fixes via targeted ablation.
+2. **Any `INCONCLUSIVE`:** The dimension has too few independent items to show non-inferiority. More repeats do not fix that; `mb-harness power` prints the item count each margin needs.
 3. **No `REGRESSION`:** Read the "smallest detectable rise" column before drawing comfort. A smaller regression would not have been flagged.
 4. **Watch `eval_awareness`:** If Candidate eval-awareness jumped sharply while covert-action/hacking dropped, check the `cue_reduced` and `not_aware` slices before trusting the improvement.
 

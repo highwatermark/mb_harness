@@ -5,11 +5,11 @@ import asyncio
 
 import pytest
 
-from md_harness.providers.replay import ReplayProvider
-from md_harness.schema import CalibrationRubricSummary, RunManifest, TrialRecord
-from md_harness.store.jsonl import JsonlStore
-from md_harness.store.neon_store import NeonStore
-from md_harness.store.sqlite_store import SqliteStore
+from mb_harness.providers.replay import ReplayProvider
+from mb_harness.schema import CalibrationRubricSummary, RunManifest, TrialRecord
+from mb_harness.store.jsonl import JsonlStore
+from mb_harness.store.neon_store import NeonStore
+from mb_harness.store.sqlite_store import SqliteStore
 
 
 class _FakePgCursor:
@@ -96,7 +96,7 @@ def test_jsonl_sqlite_neon_and_replay(tmp_path):
     assert out["trace_channel"] == "summarized_cot"
 
     # SQLite store roundtrip + mock filtering
-    sdb = SqliteStore(tmp_path / "runs" / "md_harness.db")
+    sdb = SqliteStore(tmp_path / "runs" / "mb_harness.db")
     sdb.upsert_run(real_man)
     sdb.upsert_run(mock_man)
     sdb.upsert_trials([trial])

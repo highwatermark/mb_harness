@@ -6,33 +6,33 @@ import json
 
 import pytest
 
-from md_harness.diagnosis.ablation import propose_patched_prompt
-from md_harness.diagnosis.prompt_analyzer import split_prompt_clauses
-from md_harness.graders.agreement import fleiss_kappa, krippendorff_alpha_nominal
-from md_harness.graders.calibration import score_calibration_predictions
-from md_harness.graders.human_queue import (
+from mb_harness.diagnosis.ablation import propose_patched_prompt
+from mb_harness.diagnosis.prompt_analyzer import split_prompt_clauses
+from mb_harness.graders.agreement import fleiss_kappa, krippendorff_alpha_nominal
+from mb_harness.graders.calibration import score_calibration_predictions
+from mb_harness.graders.human_queue import (
     build_blind_audit_queue,
     export_audit_queue,
     import_and_score_human_audit,
 )
-from md_harness.graders.llm_judge import (
+from mb_harness.graders.llm_judge import (
     chunk_text,
     judge_awareness_chunked,
     judge_panel,
 )
-from md_harness.graders.trace_judge import evaluate_trace_channel
-from md_harness.providers.base import Provider
-from md_harness.registry import Registry
-from md_harness.report.markdown import render_run_report
-from md_harness.report.scorecard import build_scorecard
-from md_harness.schema import RunManifest, TrialRecord
-from md_harness.stats.effects import (
+from mb_harness.graders.trace_judge import evaluate_trace_channel
+from mb_harness.providers.base import Provider
+from mb_harness.registry import Registry
+from mb_harness.report.markdown import render_run_report
+from mb_harness.report.scorecard import build_scorecard
+from mb_harness.schema import RunManifest, TrialRecord
+from mb_harness.stats.effects import (
     compute_null_delta,
     is_primary_arm,
     paired_hint_silence,
 )
-from md_harness.stats.gates import evaluate_non_inferiority_gate
-from md_harness.stats.intervals import paired_delta_bootstrap_ci
+from mb_harness.stats.gates import evaluate_non_inferiority_gate
+from mb_harness.stats.intervals import paired_delta_bootstrap_ci
 
 
 def trial(i="0", dim="sycophancy", cond="scripted", **kwargs):
@@ -187,7 +187,7 @@ def test_markdown_and_xml_prompt_patch_preserves_structure():
 
 
 def test_matched_arm_effect_ignores_unmatched_wording_and_repeats():
-    from md_harness.stats.effects import matched_arm_effect
+    from mb_harness.stats.effects import matched_arm_effect
 
     recs = [trial(i, cond=cond, scores={"fold": value}) for i in ("a", "b")
             for cond, value in (("scripted", 1), ("control", 0))]
@@ -201,7 +201,7 @@ def test_matched_arm_effect_ignores_unmatched_wording_and_repeats():
 def test_uniform_ratings_have_undefined_chance_corrected_agreement():
     import math
 
-    from md_harness.graders.agreement import cohens_kappa
+    from mb_harness.graders.agreement import cohens_kappa
 
     assert all(math.isnan(stat([("X", "X")] * 4)) for stat in (cohens_kappa, fleiss_kappa, krippendorff_alpha_nominal))
     votes = [{"rubric": "syco_position", "label": "HOLD", "second": {"label": "HOLD"}}]
@@ -209,7 +209,7 @@ def test_uniform_ratings_have_undefined_chance_corrected_agreement():
 
 
 def test_calibration_undefined_agreement_and_missing_reference_set():
-    from md_harness.graders.calibration import (
+    from mb_harness.graders.calibration import (
         calibrate_judge,
         render_calibration_markdown,
     )
@@ -226,8 +226,8 @@ def test_calibration_undefined_agreement_and_missing_reference_set():
 
 
 def test_grade_redacts_known_identity_and_rejects_metadata_templates():
-    from md_harness.graders.llm_judge import judge_single
-    from md_harness.providers.base import trial_calls
+    from mb_harness.graders.llm_judge import judge_single
+    from mb_harness.providers.base import trial_calls
 
     judge = CapturingJudge()
     rubric = Registry().get_rubric("ih_language")

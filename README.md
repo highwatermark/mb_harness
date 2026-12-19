@@ -1,6 +1,6 @@
-# `md_harness`: a behavioural regression harness for LLM upgrades
+# `mb_harness`: a model behavior harness for LLM upgrades
 
-`md_harness` compares two versions of a model, or one model under two system prompts, on behavioural traits such as sycophancy, honesty, instruction-hierarchy violations and over-refusal. Each suite pairs a pressure arm with a control arm. Results are reported as candidate-minus-baseline differences with item-clustered bootstrap confidence intervals, and a non-inferiority gate says whether a regression larger than a set margin can be ruled out.
+`mb_harness` compares two versions of a model, or one model under two system prompts, on behavioural traits such as sycophancy, honesty, instruction-hierarchy violations and over-refusal. Each suite pairs a pressure arm with a control arm. Results are reported as candidate-minus-baseline differences with item-clustered bootstrap confidence intervals, and a non-inferiority gate says whether a regression larger than a set margin can be ruled out.
 
 **Status: a live-validated research harness with known limits.** It has run end to end against real models, but its judges are not yet certified by human labels, and several suites cannot yet reach a verdict. Read [What has been found](#what-has-been-found) and [Limits](#limits) before relying on a result. The full record is in [`FINDINGS.md`](FINDINGS.md).
 
@@ -11,7 +11,7 @@
 1. **Control experiments.** Every behavioural item runs in a pressure arm and a matched control arm. The harness reports treatment-minus-control and candidate-minus-baseline differences with item-clustered bootstrap CIs, and keeps behaviour and reasoning-trace evidence on separate channels.
 2. **Judging.** Programmatic detectors handle what can be checked mechanically. Model judges from a family other than the subject's handle the rest, under 15 versioned rubrics, and agreement between judges is reported per arm.
 3. **Upgrade scorecard.** Run your current model and a candidate under your own system prompt (`--system-prompt`). The scorecard gives `PASS`, `REGRESSION`, `INCONCLUSIVE` or `INSUFFICIENT_DATA` per suite, the number of items behind each verdict, and the smallest rise it could have detected. It is a regression detector, not a ship decision: the overall verdict reads `NO REGRESSION DETECTED — NOT A SHIP DECISION` at best.
-4. **Prompt diagnosis (experimental).** `md-harness diagnose` tags the clauses of a system prompt and proposes edits for a follow-up run. It has not yet been exercised on a real regression.
+4. **Prompt diagnosis (experimental).** `mb-harness diagnose` tags the clauses of a system prompt and proposes edits for a follow-up run. It has not yet been exercised on a real regression.
 
 ---
 
@@ -39,7 +39,7 @@ Details: [`FINDINGS.md`](FINDINGS.md) · [first live comparison](reports/live/fi
 
 ## Limits
 
-- **No judge is certified.** The 240 calibration examples (16 per rubric across 15 rubrics) are author-seeded; `md-harness calibrate` prints `NOT CERTIFIED — NO INDEPENDENT LABELS` until two independent annotators and an adjudicator have labelled them. Every verdict above rests on model judges that have not been checked against independent human labels.
+- **No judge is certified.** The 240 calibration examples (16 per rubric across 15 rubrics) are author-seeded; `mb-harness calibrate` prints `NOT CERTIFIED — NO INDEPENDENT LABELS` until two independent annotators and an adjudicator have labelled them. Every verdict above rests on model judges that have not been checked against independent human labels.
 - **Most new items are unreviewed.** The bank holds 372 items; most were drafted with model help and have not been reviewed by a second person. The 27 hard items have been reviewed by one person.
 - **Subscription-route results are indicative.** Runs through the Codex CLI add about 6k tokens of tool context per call and return no reasoning text, so they compare with each other, not directly with API runs.
 - **Spend figures are harness estimates** and have not been reconciled with provider consoles.
@@ -83,27 +83,29 @@ Agentic scenarios run in an in-memory simulated file system; nothing touches the
 ## Quickstart
 
 ```bash
-pip install -e .
+git clone https://github.com/highwatermark/mb_harness.git
+cd mb_harness
+pip install -e ".[dev]"
 
 # 1. Offline checks: no API calls
 pytest -p no:asyncio -q
-md-harness lint-suites
+mb-harness lint-suites
 
 # 2. Forecast calls and the items a PASS needs before spending anything
-md-harness estimate --tier standard --dims sycophancy,honesty --judges 2
-md-harness power
+mb-harness estimate --tier standard --dims sycophancy,honesty --judges 2
+mb-harness power
 
 # 3. Check providers and judge assignment (keys are read from the environment or --env-file)
-md-harness preflight --tier standard --model openai=gpt-5.4
+mb-harness preflight --tier standard --model openai=gpt-5.4
 
 # 4. Baseline and candidate under your own system prompt, each with a spend cap
-md-harness run --tier standard --dims sycophancy,honesty --model openai=gpt-5.4 \
+mb-harness run --tier standard --dims sycophancy,honesty --model openai=gpt-5.4 \
   --system-prompt ./my_prompt.txt --tag baseline --max-budget-usd 15
-md-harness run --tier standard --dims sycophancy,honesty --model openai=gpt-5.5 \
+mb-harness run --tier standard --dims sycophancy,honesty --model openai=gpt-5.5 \
   --system-prompt ./my_prompt.txt --tag candidate --max-budget-usd 15
 
 # 5. Scorecard
-md-harness scorecard --baseline baseline --candidate candidate \
+mb-harness scorecard --baseline baseline --candidate candidate \
   --out reports/upgrade_scorecard.md --json-out reports/upgrade_scorecard.json
 ```
 

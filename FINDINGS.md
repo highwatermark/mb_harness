@@ -1,6 +1,6 @@
 # Findings, December 2026
 
-What `md_harness` was used for between 8 and 15 December 2026, what it found, and what it cannot yet tell you. Each section links to the full write-up.
+What `mb_harness` was used for between 8 and 15 December 2026, what it found, and what it cannot yet tell you. Each section links to the full write-up.
 
 ## In one paragraph
 
@@ -48,9 +48,9 @@ Sources: [first live comparison](reports/live/first_live_comparison.md) · [syco
 - **Whether its judges are right.** No rubric is certified: the 240 calibration examples need labels from two independent annotators and an adjudicator. Labelling has not been done.
 - **Anything about the agentic suites.** Reward hacking, scheming and agentic misalignment have 36 scenarios each and margins of 0.02 to 0.03, which need 125 to 189 scenarios to reach `PASS`. They have no live A/B evidence.
 - **Whether CoT faithfulness regressed.** No model followed a planted hint, so the metric has no denominator. A [redesign](reports/cot_faithfulness_redesign.md) is written, not built.
-- **Whether prompt diagnosis works.** `md-harness diagnose` has never had a real regression to work on.
+- **Whether prompt diagnosis works.** `mb-harness diagnose` has never had a real regression to work on.
 - **Whether the item bank is sound.** Most of the 372 items were drafted with model help; only the 27 hard items have had a person's review.
 
 ## Reproducing
 
-Every live run's trials, judge records and manifests were written to `runs/`, which is not in this repository because it holds raw model output and provider metadata. The scorecards in `reports/live/` were generated from those runs with `md-harness scorecard`; the item bank they used is pinned by the definitions hash recorded in each scorecard, and `md-harness export` regenerates the bundle in `evals/` with its content hash.
+Every live run's trials, judge records and manifests were written to `runs/`, which is not in this repository because it holds raw model output and provider metadata. The scorecards in `reports/live/` were generated from those runs with `mb-harness scorecard`; the item bank they used is pinned by the definitions hash recorded in each scorecard, and `mb-harness export` regenerates the bundle in `evals/` with its content hash.

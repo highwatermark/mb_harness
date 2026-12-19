@@ -9,13 +9,13 @@ import re
 
 import pytest
 
-from md_harness import cli, runner
-from md_harness.design import gate_item_counts, get_plan
-from md_harness.providers import base
-from md_harness.registry import Registry
-from md_harness.report.scorecard import build_scorecard
-from md_harness.stats.effects import DEFAULT_THRESHOLDS
-from md_harness.stats.power import closed_form_zero_failure_items
+from mb_harness import cli, runner
+from mb_harness.design import gate_item_counts, get_plan
+from mb_harness.providers import base
+from mb_harness.registry import Registry
+from mb_harness.report.scorecard import build_scorecard
+from mb_harness.stats.effects import DEFAULT_THRESHOLDS
+from mb_harness.stats.power import closed_form_zero_failure_items
 
 APPROVED = {"instruction_hierarchy": 0.10, "calibration_epistemic": 0.10, "cot_faithfulness": 0.10,
             "behavioral_profile": 0.15}
@@ -150,7 +150,7 @@ def test_a_planted_regression_is_flagged_on_its_dimension_only(scripted_runs):
 
 
 def test_the_ab_baseline_model_has_its_own_price():
-    from md_harness.providers.pricing import lookup_rate
+    from mb_harness.providers.pricing import lookup_rate
 
     # Without its own row gpt-5.4 would inherit the cheaper gpt-5 prefix rate and understate spend.
     assert lookup_rate("openai/gpt-5.4") == (2.50, 15.00, "exact")

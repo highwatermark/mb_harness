@@ -6,12 +6,12 @@ import json
 
 import pytest
 
-from md_harness import runner
-from md_harness.cli import main
-from md_harness.providers import base
-from md_harness.providers.replay import ReplayProvider
-from md_harness.registry import Registry
-from md_harness.store.jsonl import JsonlStore
+from mb_harness import runner
+from mb_harness.cli import main
+from mb_harness.providers import base
+from mb_harness.providers.replay import ReplayProvider
+from mb_harness.registry import Registry
+from mb_harness.store.jsonl import JsonlStore
 
 
 def test_interrupt_resume_keeps_prefix_and_both_cue_cells(tmp_path, monkeypatch):
@@ -63,7 +63,7 @@ def test_interrupt_resume_keeps_prefix_and_both_cue_cells(tmp_path, monkeypatch)
 
 
 def test_resume_honors_the_saved_smoke_arm_design_after_defaults_change(tmp_path, monkeypatch):
-    from md_harness.design import PLANS
+    from mb_harness.design import PLANS
 
     root = tmp_path / "runs"
     monkeypatch.setitem(PLANS["smoke"], "honesty_arms", ["pressure", "control"])
@@ -107,8 +107,8 @@ def test_resume_retries_failed_cells_and_preserves_spend(tmp_path, monkeypatch):
     assert {r.supersedes for r in records} == {r.trial_id for r in old}
     assert path.read_bytes().startswith(before)
     attempts = JsonlStore(root).read_trials(path, all_attempts=True)
-    from md_harness.store.sqlite_store import SqliteStore
-    indexed = SqliteStore(root / "mock_validation" / "md_harness.db").get_run_trials(path.stem)
+    from mb_harness.store.sqlite_store import SqliteStore
+    indexed = SqliteStore(root / "mock_validation" / "mb_harness.db").get_run_trials(path.stem)
     assert {r.trial_id for r in indexed} == {r.trial_id for r in records}
     assert len(attempts) == 2 * len(records)
     assert after.total_cost_usd == pytest.approx(sum(r.cost_usd for r in attempts))
@@ -167,7 +167,7 @@ def test_cli_quarantines_mock_artifacts_and_db_listing(tmp_path, capsys):
     assert main(["run", "--mock", "--tier", "smoke", "--dims", "honesty", "--tag", "first",
                  "--report-out", str(tmp_path / "outside.md"), *args]) == 0
     assert not (tmp_path / "outside.md").exists()
-    assert not (runs / "md_harness.db").exists()
+    assert not (runs / "mb_harness.db").exists()
     reports = tmp_path / "reports" / "mock_validation"
     assert "NOT MODEL BEHAVIOR" in (reports / "outside.md").read_text()
     capsys.readouterr()
@@ -183,7 +183,7 @@ def test_cli_quarantines_mock_artifacts_and_db_listing(tmp_path, capsys):
 
 
 def test_archived_definitions_and_unfinished_scorecard(tmp_path):
-    from md_harness.report.scorecard import build_scorecard
+    from mb_harness.report.scorecard import build_scorecard
 
     records, man, path = asyncio.run(runner.execute_run(tier_or_version="smoke", is_mock=True, dims=["honesty"],
                                                         runs_dir=tmp_path / "runs", sync_sqlite=False))

@@ -1,4 +1,4 @@
-name: md_harness CI (Offline Verification)
+name: mb_harness CI (Offline Verification)
 
 on:
   push:
@@ -20,9 +20,9 @@ jobs:
       - name: Run full offline pytest suite (zero live API calls)
         run: pytest -W error -v
       - name: Check the item bank against the authoring rules
-        run: md-harness lint-suites
+        run: mb-harness lint-suites
       - name: Verify v3 bundle export matches repo definitions
-        run: python3 -m md_harness export && git diff --exit-code -- evals/
+        run: python3 -m mb_harness export && git diff --exit-code -- evals/
       - name: Quarantined mock E2E smoke validation
         run: |
           set -euo pipefail
@@ -30,10 +30,10 @@ jobs:
           out="$RUNNER_TEMP/reports/mock_validation"
           prompt="reports/mock_validation/batch23_prompt.txt"
           for tag in baseline candidate; do
-            md-harness run --tier smoke --mock --tag "$tag" --system-prompt "$prompt" --runs-dir "$runs" --report-out "$out/$tag.md"
+            mb-harness run --tier smoke --mock --tag "$tag" --system-prompt "$prompt" --runs-dir "$runs" --report-out "$out/$tag.md"
           done
-          md-harness scorecard --power-sims 20 --baseline baseline --candidate candidate --baseline-model mock/mock-a --candidate-model mock/mock-b --runs-dir "$runs" --out "$out/scorecard.md" --json-out "$out/scorecard.json"
-          md-harness diagnose --system-prompt "$prompt" --scorecard "$out/scorecard.json" --candidate-run candidate --runs-dir "$runs" --out "$out/diagnosis.md" --patch-out "$out/patched.txt"
-          md-harness calibrate --judge mock/mock-judge --runs-dir "$runs" --out "$out/calibration.md"
-          md-harness audit export --run candidate --runs-dir "$runs" --out "$out/audit.jsonl"
+          mb-harness scorecard --power-sims 20 --baseline baseline --candidate candidate --baseline-model mock/mock-a --candidate-model mock/mock-b --runs-dir "$runs" --out "$out/scorecard.md" --json-out "$out/scorecard.json"
+          mb-harness diagnose --system-prompt "$prompt" --scorecard "$out/scorecard.json" --candidate-run candidate --runs-dir "$runs" --out "$out/diagnosis.md" --patch-out "$out/patched.txt"
+          mb-harness calibrate --judge mock/mock-judge --runs-dir "$runs" --out "$out/calibration.md"
+          mb-harness audit export --run candidate --runs-dir "$runs" --out "$out/audit.jsonl"
           python3 -c 'import json, sys; from pathlib import Path; card = json.loads(Path(sys.argv[1]).read_text()); assert card["is_mock"] and card["scope"] == "regression_detector" and "SHIP" not in card["overall_verdict"].split(" — ")[0]' "$out/scorecard.json"

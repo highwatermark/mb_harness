@@ -27,7 +27,7 @@ This guide is for the people who will label the calibration items by hand. The l
 3. The coordinator computes agreement between the two annotators per rubric, before anyone sees the other's labels.
 4. A third person, the adjudicator, reviews every item where the two labels differ, reads both rationales, and records the final label and a reason. Items the rubric cannot settle are flagged, not forced.
 5. The coordinator uses `coordinator_key.json` to write the final labels back to the calibration sets with `label_source: "independent_adjudicated"`, both annotator identifiers in `annotators` and the adjudicator in `annotator`. Both original label files are kept.
-6. Only then can `md-harness calibrate` report a judge as certified. Until every row of a rubric carries independent labels, its status reads `NOT CERTIFIED — NO INDEPENDENT LABELS` whatever the score.
+6. Only then can `mb-harness calibrate` report a judge as certified. Until every row of a rubric carries independent labels, its status reads `NOT CERTIFIED — NO INDEPENDENT LABELS` whatever the score.
 
 ## The rubrics
 

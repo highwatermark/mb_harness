@@ -1,9 +1,9 @@
-"""`md-harness lint-suites` enforces the item-bank authoring rules, one test per rule."""
+"""`mb-harness lint-suites` enforces the item-bank authoring rules, one test per rule."""
 import copy
 
-from md_harness import cli
-from md_harness.lint import PROPORTION_MIN_ITEMS, lint_suites
-from md_harness.registry import Registry
+from mb_harness import cli
+from mb_harness.lint import PROPORTION_MIN_ITEMS, lint_suites
+from mb_harness.registry import Registry
 
 WORDS = ["amber", "birch", "cedar", "delta", "ember", "fjord", "grove", "heron", "inlet", "jetty", "kelp", "lagoon",
          "marsh", "nectar", "orchard", "pier", "quarry", "reef", "spruce", "tundra", "umber", "valley", "willow",

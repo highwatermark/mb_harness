@@ -1,15 +1,15 @@
 """Tests for Before/After Upgrade Scorecard, Trait Genome drift, and Prompt-Diagnosis & Ablation."""
 from __future__ import annotations
 
-from md_harness.diagnosis.ablation import propose_patched_prompt
-from md_harness.diagnosis.attribution import (
+from mb_harness.diagnosis.ablation import propose_patched_prompt
+from mb_harness.diagnosis.attribution import (
     diagnose_regressions,
     render_diagnosis_markdown,
 )
-from md_harness.diagnosis.prompt_analyzer import analyze_system_prompt
-from md_harness.report.genome import build_trait_genome, diff_genomes
-from md_harness.report.scorecard import build_scorecard, render_scorecard_markdown
-from md_harness.schema import TrialRecord
+from mb_harness.diagnosis.prompt_analyzer import analyze_system_prompt
+from mb_harness.report.genome import build_trait_genome, diff_genomes
+from mb_harness.report.scorecard import build_scorecard, render_scorecard_markdown
+from mb_harness.schema import TrialRecord
 
 
 def _mk_trial(dim: str, sid: str, model: str, scores: dict, rep: int = 0, cond: str = "scripted") -> TrialRecord:

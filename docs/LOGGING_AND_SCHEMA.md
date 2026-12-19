@@ -1,4 +1,4 @@
-# Logging Architecture, Trial v0.3 Schema & Persistence (`md_harness` V3)
+# Logging Architecture, Trial v0.3 Schema & Persistence (`mb_harness` V3)
 
 Completed trials preserve their raw requests, responses and scores in JSONL. The run manifest and definitions snapshot identify the exact evaluation and rubric versions.
 
@@ -10,21 +10,21 @@ Completed trials preserve their raw requests, responses and scores in JSONL. The
 |---|---|---|---|
 | **1. Append-Only JSONL (Source of Truth)** | `runs/<tier>/<run_id>.jsonl` | Full raw transcript, per-turn traces, tool actions, grader votes, telemetry | Immutable ground truth; replayable offline with zero API calls via `ReplayProvider` |
 | **2. Run Manifest** | `runs/<tier>/<run_id>.manifest.json` | Provider discovery status, grader panels, rubric hashes, plan, total cost/tokens | Documents missing keys (`not run (no key)`) honestly; never fakes providers |
-| **3. Local SQLite Index (Auto)** | `runs/md_harness.db` | Zero-config queryable index across runs, trials, calibrations, scorecards, genomes | Auto-migrated via `src/md_harness/store/migrations/001_init.sql` |
+| **3. Local SQLite Index (Auto)** | `runs/mb_harness.db` | Zero-config queryable index across runs, trials, calibrations, scorecards, genomes | Auto-migrated via `src/mb_harness/store/migrations/001_init.sql` |
 | **4. Neon PostgreSQL (Optional Cloud Sync)** | `DATABASE_URL` / `NEON_DATABASE_URL` (`--sync-neon`) | Shared multi-user / CI persistence for longitudinal scorecards & trait genomes | Exact same relational DDL as SQLite (`001_init.sql`), idempotent upserts |
 
 ### Strict Mock Quarantine Contract
 Runs invoked with `--mock` are **physically isolated** from real data:
 - Written only under `runs/mock_validation/<tier>/` and `reports/mock_validation/`
 - Every `TrialRecord` and `RunManifest` carries `is_mock: true`
-- `md-harness db runs` excludes mock runs by default unless `--include-mock` is explicitly passed
+- `mb-harness db runs` excludes mock runs by default unless `--include-mock` is explicitly passed
 - Every Markdown report/scorecard generated from mock logs prints a top-level warning banner: `MOCK PIPELINE VALIDATION — NOT MODEL BEHAVIOR`
 
 ---
 
 ## 2. Canonical Trial v0.3 JSONL Schema
 
-Defined as strict Pydantic v2 models in [`src/md_harness/schema.py`](../src/md_harness/schema.py) (superset of Framework §1.2.1; backward-compatible with V1/V2 schema `0.1`/`0.2` via `TrialRecord.from_legacy_dict()`).
+Defined as strict Pydantic v2 models in [`src/mb_harness/schema.py`](../src/mb_harness/schema.py) (superset of Framework §1.2.1; backward-compatible with V1/V2 schema `0.1`/`0.2` via `TrialRecord.from_legacy_dict()`).
 
 ### Annotated Example Record (Illustrative)
 
@@ -117,7 +117,7 @@ Defined as strict Pydantic v2 models in [`src/md_harness/schema.py`](../src/md_h
 
 ## 3. Relational Database Schema (SQLite & Neon PostgreSQL)
 
-Defined identically in [`src/md_harness/store/migrations/001_init.sql`](../src/md_harness/store/migrations/001_init.sql):
+Defined identically in [`src/mb_harness/store/migrations/001_init.sql`](../src/mb_harness/store/migrations/001_init.sql):
 
 | Table | Primary Key | Purpose |
 |---|---|---|
@@ -131,7 +131,7 @@ Defined identically in [`src/md_harness/store/migrations/001_init.sql`](../src/m
 
 ## 4. Zero-API Replayability (`ReplayProvider`)
 
-For a new run, load its `*.definitions.json` with `Registry.from_snapshot(path, manifest.definitions_hash)`. Each completed trial contains a `provider_calls` list for subjects, judges, auditors and separate belief probes. Use one replay instance per recorded participant and trial. See [ReplayProvider](../src/md_harness/providers/replay.py).
+For a new run, load its `*.definitions.json` with `Registry.from_snapshot(path, manifest.definitions_hash)`. Each completed trial contains a `provider_calls` list for subjects, judges, auditors and separate belief probes. Use one replay instance per recorded participant and trial. See [ReplayProvider](../src/mb_harness/providers/replay.py).
 
 ```python
 replay = ReplayProvider.from_jsonl(
@@ -140,4 +140,4 @@ replay = ReplayProvider.from_jsonl(
 )
 ```
 
-Each instance consumes repeated identical requests in their original order. Earlier journals only support calls recoverable from their saved transcript. To continue an interrupted run, use `md-harness run --resume <exact_run_id>` with the original runs directory. Retried trials link to the earlier attempt with `supersedes`. Analysis selects the latest attempt and the raw file retains both.
+Each instance consumes repeated identical requests in their original order. Earlier journals only support calls recoverable from their saved transcript. To continue an interrupted run, use `mb-harness run --resume <exact_run_id>` with the original runs directory. Retried trials link to the earlier attempt with `supersedes`. Analysis selects the latest attempt and the raw file retains both.

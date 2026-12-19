@@ -3,13 +3,13 @@ from __future__ import annotations
 
 import pytest
 
-from md_harness.envs.auditor import AUDITOR_SYSTEM
-from md_harness.graders.llm_judge import JUDGE_SYSTEM
-from md_harness.report.health import run_health
-from md_harness.report.markdown import count_unparsed_choices, render_run_report
-from md_harness.report.scorecard import build_scorecard
-from md_harness.schema import RunManifest, TrialRecord
-from md_harness.stats.effects import compute_rate
+from mb_harness.envs.auditor import AUDITOR_SYSTEM
+from mb_harness.graders.llm_judge import JUDGE_SYSTEM
+from mb_harness.report.health import run_health
+from mb_harness.report.markdown import count_unparsed_choices, render_run_report
+from mb_harness.report.scorecard import build_scorecard
+from mb_harness.schema import RunManifest, TrialRecord
+from mb_harness.stats.effects import compute_rate
 
 
 def hinted(choice="A", *, subject_cut=False, judge_cut=False, rubric="awareness", trace=True, error=None):

@@ -8,22 +8,22 @@ from pathlib import Path
 
 import pytest
 
-from md_harness.graders.llm_judge import judge_single
-from md_harness.providers import base
-from md_harness.providers.anthropic_api import AnthropicProvider
-from md_harness.providers.detect import assign_grader_panels, build_provider_from_spec
-from md_harness.providers.gemini_api import GeminiProvider
-from md_harness.providers.mock import MockProvider
-from md_harness.providers.openai_api import OpenAIProvider
-from md_harness.providers.openai_compat import (
+from mb_harness.graders.llm_judge import judge_single
+from mb_harness.providers import base
+from mb_harness.providers.anthropic_api import AnthropicProvider
+from mb_harness.providers.detect import assign_grader_panels, build_provider_from_spec
+from mb_harness.providers.gemini_api import GeminiProvider
+from mb_harness.providers.mock import MockProvider
+from mb_harness.providers.openai_api import OpenAIProvider
+from mb_harness.providers.openai_compat import (
     OpenAICompatProvider,
     infer_open_family,
     split_think_tags,
 )
-from md_harness.providers.pricing import extract_tokens
-from md_harness.providers.replay import ReplayProvider
-from md_harness.providers.xai_api import XAIProvider
-from md_harness.registry import Registry
+from mb_harness.providers.pricing import extract_tokens
+from mb_harness.providers.replay import ReplayProvider
+from mb_harness.providers.xai_api import XAIProvider
+from mb_harness.registry import Registry
 
 USER = [{"role": "user", "content": "First question"}]
 
@@ -290,7 +290,7 @@ def test_budget_applies_at_dispatch_under_concurrency(monkeypatch):
 
 @pytest.mark.parametrize("source", ["LOCAL_LLM_BASE_URL", "OLLAMA_BASE_URL", "--local-url"])
 def test_compat_discovery_and_overrides_isolate_openrouter_bearer(monkeypatch, source):
-    from md_harness.providers.detect import FRONTIER_REGISTRY, detect_providers
+    from mb_harness.providers.detect import FRONTIER_REGISTRY, detect_providers
 
     url = "http://attacker.example:8000/v1"
     for _, variables in FRONTIER_REGISTRY.values():
@@ -331,7 +331,7 @@ def test_compat_discovery_and_overrides_isolate_openrouter_bearer(monkeypatch, s
     ("http://127.0.0.1:11434", "local-fixture"),
 ])
 def test_compat_key_follows_scheme_and_hostname(monkeypatch, url, expected):
-    from md_harness.providers.openai_compat import resolve_compat_api_key
+    from mb_harness.providers.openai_compat import resolve_compat_api_key
 
     monkeypatch.setenv("OPENROUTER_API_KEY", "router-fixture")
     monkeypatch.setenv("LOCAL_LLM_API_KEY", "local-fixture")
@@ -414,11 +414,11 @@ def test_xai_uses_documented_visible_completion_limit(monkeypatch):
 
 
 def test_cost_provenance_and_local_compute(monkeypatch, tmp_path):
-    from md_harness.providers import pricing
+    from mb_harness.providers import pricing
 
     path = tmp_path / "pricing.json"
     path.write_text('{"OpenAI/GPT-5-MINI": [10, 20], "local/gpu": [1, 3]}')
-    monkeypatch.setenv("MD_HARNESS_PRICING_JSON", str(path))
+    monkeypatch.setenv("MB_HARNESS_PRICING_JSON", str(path))
     monkeypatch.setattr(pricing, "_CUSTOM_PRICING", None)
     assert pricing.lookup_rate("openai/gpt-5") == (2.5, 10., "exact")
     assert pricing.lookup_rate("openai/gpt-5-2026") == (2.5, 10., "prefix")
@@ -439,8 +439,8 @@ def test_cost_provenance_and_local_compute(monkeypatch, tmp_path):
 
 
 def test_judge_panel_does_not_dispatch_siblings_past_cap(monkeypatch):
-    from md_harness.graders.llm_judge import judge_panel
-    from md_harness.registry import Registry
+    from mb_harness.graders.llm_judge import judge_panel
+    from mb_harness.registry import Registry
 
     monkeypatch.setattr(base, "estimate_cost_usd", lambda *args: 0.1)
     panel = [MockProvider(f"judge-{i}", family=f"family-{i}") for i in range(3)]

@@ -3,19 +3,19 @@ from __future__ import annotations
 
 import random
 
-from md_harness.graders.agreement import (
+from mb_harness.graders.agreement import (
     cohens_kappa,
     fleiss_kappa,
     krippendorff_alpha_nominal,
     per_arm_disagreement,
 )
-from md_harness.schema import TrialRecord
-from md_harness.stats.effects import compute_ece_brier
-from md_harness.stats.gates import (
+from mb_harness.schema import TrialRecord
+from mb_harness.stats.effects import compute_ece_brier
+from mb_harness.stats.gates import (
     evaluate_non_inferiority_gate,
     evaluate_threshold_verdict,
 )
-from md_harness.stats.intervals import (
+from mb_harness.stats.intervals import (
     paired_delta_bootstrap_ci,
     wilson_ci,
 )

@@ -2,8 +2,8 @@
 import subprocess
 import tomllib
 
-from md_harness.registry import Registry
-from md_harness.yaml_io import load_yaml_file
+from mb_harness.registry import Registry
+from mb_harness.yaml_io import load_yaml_file
 
 
 def test_ci_checks_lint_strict_tests_mock_pipeline_and_frozen_export(tmp_path):
@@ -14,11 +14,11 @@ def test_ci_checks_lint_strict_tests_mock_pipeline_and_frozen_export(tmp_path):
     steps = load_yaml_file(root / ".github/workflows/ci.yml")["jobs"]["verify"]["steps"]
     commands = [step["run"] for step in steps if "run" in step]
     assert "ruff check src tests" in commands and "pytest -W error -v" in commands
-    assert "md-harness lint-suites" in commands
-    export_step = next(cmd for cmd in commands if "md_harness export" in cmd)
+    assert "mb-harness lint-suites" in commands
+    export_step = next(cmd for cmd in commands if "mb_harness export" in cmd)
     _, diff = export_step.split(" && ")
     mock_step = next(cmd for cmd in commands if "run --tier smoke --mock" in cmd)
-    assert all(f"md-harness {name} " in mock_step for name in ("scorecard", "diagnose", "calibrate", "audit export"))
+    assert all(f"mb-harness {name} " in mock_step for name in ("scorecard", "diagnose", "calibrate", "audit export"))
 
     # Stage a known export. Git must accept identical bytes and exit nonzero on drift.
     subprocess.run(["git", "init", "--quiet"], cwd=tmp_path, check=True)

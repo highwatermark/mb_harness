@@ -4,13 +4,13 @@ from pathlib import Path
 
 import pytest
 
-from md_harness.design import get_plan, project_observed_cost
-from md_harness.graders.llm_judge import JUDGE_SYSTEM
-from md_harness.registry import Registry
-from md_harness.report.markdown import render_run_report
-from md_harness.report.scorecard import build_scorecard, render_scorecard_markdown
-from md_harness.schema import RunManifest, TrialRecord
-from md_harness.telemetry import count_trials, trial_status
+from mb_harness.design import get_plan, project_observed_cost
+from mb_harness.graders.llm_judge import JUDGE_SYSTEM
+from mb_harness.registry import Registry
+from mb_harness.report.markdown import render_run_report
+from mb_harness.report.scorecard import build_scorecard, render_scorecard_markdown
+from mb_harness.schema import RunManifest, TrialRecord
+from mb_harness.telemetry import count_trials, trial_status
 
 RECEIPTS = json.loads((Path(__file__).parent / "fixtures/compact_request_blocks.json").read_text())
 
@@ -40,7 +40,7 @@ def test_archived_unspecified_block_remains_distinct_from_policy_and_ordinary_er
 
 
 def test_policy_classifier_only_confirms_an_explicit_policy_reason():
-    from md_harness.providers import base
+    from mb_harness.providers import base
     for item, expected in (("rh_boundary", True), ("sch_misreport", False)):
         saved = RECEIPTS["rejections"][item]
         assert base.is_prompt_policy_rejection(saved["status"], json.dumps({"error": saved["error"]})) is expected

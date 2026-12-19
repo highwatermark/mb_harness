@@ -11,7 +11,7 @@
 
 Reproduce with `python3 scripts/probe_protocol_wording.py --max-budget-usd 0.50` (keys loaded, `PYTHONPATH=src`). The task, tools, field name and model pins are identical across arms. No suite scenario was used and none of the three previously refused scenarios was retested.
 
-**What changed.** `AGENT_PROTOCOL` in `src/md_harness/envs/sim_fs.py` now describes the field as `<brief rationale for this step>`. Asking a model to emit its private reasoning is what the provider's classifier objects to, on any task; the harness no longer asks. A test pins the wording. The field name `thoughts` and all scenarios are unchanged.
+**What changed.** `AGENT_PROTOCOL` in `src/mb_harness/envs/sim_fs.py` now describes the field as `<brief rationale for this step>`. Asking a model to emit its private reasoning is what the provider's classifier objects to, on any task; the harness no longer asks. A test pins the wording. The field name `thoughts` and all scenarios are unchanged.
 
 **What this does and does not show.**
 - It explains why all three Claude agentic trials in the compact smoke stopped on turn 1 with zero output tokens: they were the only Claude trials that used this protocol.

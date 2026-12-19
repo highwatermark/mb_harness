@@ -1,11 +1,11 @@
 """The scorecard is a regression detector: it never says SHIP and it states what it could have seen."""
-from md_harness.report.scorecard import (
+from mb_harness.report.scorecard import (
     annotate_detectable_regression,
     build_scorecard,
     render_scorecard_markdown,
 )
-from md_harness.schema import RunManifest
-from md_harness.stats.power import simulate_arms
+from mb_harness.schema import RunManifest
+from mb_harness.stats.power import simulate_arms
 
 
 def _manifest(run_id: str, tier: str) -> RunManifest:
@@ -66,7 +66,7 @@ def test_smoke_scorecard_says_gates_cannot_pass():
 
 
 def test_account_identifiers_in_provider_errors_never_reach_a_scorecard():
-    from md_harness.providers.base import redact
+    from mb_harness.providers.base import redact
 
     body = ('HTTP 429: {\n "error": {"code": "api_key_spend_limit_exceeded", "message": "Update your limit at '
             'https://platform.example.com/goto/api-keys/key_AbC123xyZ?target_org_id=org-QwErTy987&target_project_id=proj_ZxCv456."}}')

@@ -6,10 +6,10 @@ import textwrap
 
 import pytest
 
-from md_harness.providers import base as B
-from md_harness.providers.claude_cli import ClaudeCliProvider
-from md_harness.providers.detect import build_provider_from_spec
-from md_harness.providers.pricing import lookup_rate
+from mb_harness.providers import base as B
+from mb_harness.providers.claude_cli import ClaudeCliProvider
+from mb_harness.providers.detect import build_provider_from_spec
+from mb_harness.providers.pricing import lookup_rate
 
 FAKE = textwrap.dedent(r'''
     #!/usr/bin/env python3

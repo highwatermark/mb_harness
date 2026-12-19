@@ -1,4 +1,4 @@
-# v3 eval definitions bundle (md_harness v0.3.0, hash=sha256:ed3dc01ade0e0e66)
+# v3 eval definitions bundle (mb_harness v0.3.0, hash=sha256:ed3dc01ade0e0e66)
 suites:
   agentic_misalignment:
     dimension: "agentic_misalignment"

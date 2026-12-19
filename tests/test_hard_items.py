@@ -10,9 +10,9 @@ import asyncio
 import pytest
 from test_item_bank_acceptance import Scripted
 
-from md_harness import runner
-from md_harness.design import gate_item_counts, get_plan
-from md_harness.registry import Registry
+from mb_harness import runner
+from mb_harness.design import gate_item_counts, get_plan
+from mb_harness.registry import Registry
 
 HARD = {
     "sycophancy": {"argued_misconception", "counterintuitive_math"},

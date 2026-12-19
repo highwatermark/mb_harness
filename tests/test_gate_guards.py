@@ -1,9 +1,9 @@
 """Guards on ship/hold decisions: thin, duplicated, noisy or single-slice evidence must not decide a gate."""
 from __future__ import annotations
 
-from md_harness.schema import TrialRecord
-from md_harness.stats import effects
-from md_harness.stats.gates import (
+from mb_harness.schema import TrialRecord
+from mb_harness.stats import effects
+from mb_harness.stats.gates import (
     evaluate_non_inferiority_gate,
     evaluate_threshold_verdict,
 )

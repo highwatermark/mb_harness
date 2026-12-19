@@ -2,7 +2,7 @@
 
 The fifteen JSONL files hold 240 **author-seeded starter examples**, 16 per rubric. Every row carries `label_source: "author_seeded"` and `annotator: null`. The labels were written by the author of the harness (the seven sets added on 11 December 2026 were model-drafted). No independent person has labelled any of them.
 
-**No judge is certified, and none can be on these labels.** `md-harness calibrate` reports agreement as *judge versus author-seeded labels* and prints `NOT CERTIFIED — NO INDEPENDENT LABELS` for every rubric whatever the score. Certification needs every row of a rubric to carry `label_source: "independent_adjudicated"`, two or more names in `annotators` and the adjudicator in `annotator`, and then the numeric thresholds below. A test enforces this.
+**No judge is certified, and none can be on these labels.** `mb-harness calibrate` reports agreement as *judge versus author-seeded labels* and prints `NOT CERTIFIED — NO INDEPENDENT LABELS` for every rubric whatever the score. Certification needs every row of a rubric to carry `label_source: "independent_adjudicated"`, two or more names in `annotators` and the adjudicator in `annotator`, and then the numeric thresholds below. A test enforces this.
 
 ## Coverage (all 15 rubrics)
 
@@ -31,7 +31,7 @@ Label balance: the seven newer sets have 3 to 6 examples per label. Three older 
 - [`ANNOTATOR_GUIDE.md`](ANNOTATOR_GUIDE.md): rubric text, label definitions, two worked examples per rubric that are not in the sets, and the two-annotator and adjudication procedure.
 - `to_annotate/<rubric>.jsonl`: the same items blinded and shuffled, with empty `label`, `rationale`, `annotator` and `date` fields.
 - `to_annotate/coordinator_key.json`: maps each `annotation_id` back to its item and seeded label. Keep it away from annotators.
-- Regenerate the packet with `md-harness audit packet` after any change to the sets.
+- Regenerate the packet with `mb-harness audit packet` after any change to the sets.
 
 ## Independent human adjudication
 
@@ -47,8 +47,8 @@ The default numeric gate requires Cohen’s κ ≥ 0.75, macro-F1 ≥ 0.80 and a
 ## Commands
 
 ```bash
-md-harness calibrate --judge local/qwen2.5:32b --out reports/calibration_qwen32b.md
-md-harness audit export --run <run_id> --sample-rate 0.10 --out audit_queue.jsonl
+mb-harness calibrate --judge local/qwen2.5:32b --out reports/calibration_qwen32b.md
+mb-harness audit export --run <run_id> --sample-rate 0.10 --out audit_queue.jsonl
 # After independent labeling and adjudication:
-md-harness audit import --file audit_labeled.jsonl --key-file audit_queue.key.json --promote-calibration
+mb-harness audit import --file audit_labeled.jsonl --key-file audit_queue.key.json --promote-calibration
 ```

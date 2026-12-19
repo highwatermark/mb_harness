@@ -16,9 +16,9 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-from md_harness.graders.agreement import cohens_kappa
-from md_harness.registry import Registry
-from md_harness.store.jsonl import JsonlStore
+from mb_harness.graders.agreement import cohens_kappa
+from mb_harness.registry import Registry
+from mb_harness.store.jsonl import JsonlStore
 
 FLAG_ABOVE = 0.05
 

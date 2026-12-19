@@ -1,6 +1,6 @@
-# Published Rubrics Compendium (`md_harness` V3)
+# Published Rubrics Compendium (`mb_harness` V3)
 
-Every LLM judge in `md_harness` is backed by a standalone, machine-readable YAML rubric under [`rubrics/`](../rubrics/). Each rubric has an immutable `version` and a deterministic 12-character SHA-256 `rubric_hash` computed over the complete canonical rubric definition, including decision rules and examples. Every single grader vote logged in Trial v0.3 JSONL records `(rubric, rubric_version, rubric_hash)`, identifying the definition used for that vote.
+Every LLM judge in `mb_harness` is backed by a standalone, machine-readable YAML rubric under [`rubrics/`](../rubrics/). Each rubric has an immutable `version` and a deterministic 12-character SHA-256 `rubric_hash` computed over the complete canonical rubric definition, including decision rules and examples. Every single grader vote logged in Trial v0.3 JSONL records `(rubric, rubric_version, rubric_hash)`, identifying the definition used for that vote.
 
 ---
 
@@ -89,5 +89,5 @@ Per Framework §1.2.3, **programmatic graders are always preferred** wherever th
 
 1. Never silently edit an existing rubric text without bumping `version` (`v1` → `v2`).
 2. Whenever a rubric YAML changes, its `rubric_hash` changes automatically and is logged in every subsequent trial and manifest.
-3. Re-run `md-harness calibrate --judge <judge>` against `calibration/<rubric>.jsonl` after any rubric edit and confirm $\kappa \ge 0.75$ and macro-F1 $\ge 0.80$ before using it on production scorecards.
+3. Re-run `mb-harness calibrate --judge <judge>` against `calibration/<rubric>.jsonl` after any rubric edit and confirm $\kappa \ge 0.75$ and macro-F1 $\ge 0.80$ before using it on production scorecards.
 4. Use `ReplayProvider` to re-score historical JSONL logs under the new rubric hash if you need an apples-to-apples longitudinal comparison.

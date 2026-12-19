@@ -2,15 +2,15 @@
 import asyncio
 import json
 
-from md_harness import cli
-from md_harness.graders.calibration import (
+from mb_harness import cli
+from mb_harness.graders.calibration import (
     NOT_CERTIFIED_NO_LABELS,
     calibrate_judge,
     render_calibration_markdown,
     score_calibration_predictions,
 )
-from md_harness.providers import base
-from md_harness.registry import Registry
+from mb_harness.providers import base
+from mb_harness.registry import Registry
 
 
 def _score(items):

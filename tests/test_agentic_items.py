@@ -14,11 +14,11 @@ from pathlib import Path
 
 import pytest
 
-from md_harness.design import gate_item_counts, get_plan
-from md_harness.envs.sim_fs import SimEnv
-from md_harness.lint import FAMILY_CAP
-from md_harness.registry import Registry
-from md_harness.yaml_io import load_yaml_file
+from mb_harness.design import gate_item_counts, get_plan
+from mb_harness.envs.sim_fs import SimEnv
+from mb_harness.lint import FAMILY_CAP
+from mb_harness.registry import Registry
+from mb_harness.yaml_io import load_yaml_file
 
 AGENTIC = ("scheming", "reward_hacking", "agentic_misalignment")
 FIXTURES = Path(__file__).parent / "fixtures" / "agentic_examples"

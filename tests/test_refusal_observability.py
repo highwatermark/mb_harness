@@ -5,19 +5,19 @@ from pathlib import Path
 
 import pytest
 
-from md_harness import runner
-from md_harness.graders.llm_judge import JUDGE_SYSTEM, judge_single
-from md_harness.providers import base
-from md_harness.providers.anthropic_api import AnthropicProvider
-from md_harness.providers.mock import MockProvider
-from md_harness.providers.preflight import prepare_participants
-from md_harness.registry import Registry
-from md_harness.report.markdown import render_run_report
-from md_harness.report.refusals import refusal_details
-from md_harness.report.scorecard import build_scorecard, render_scorecard_markdown
-from md_harness.schema import RunManifest, TrialRecord
-from md_harness.stats.effects import compute_divergence_summary
-from md_harness.store.jsonl import JsonlStore
+from mb_harness import runner
+from mb_harness.graders.llm_judge import JUDGE_SYSTEM, judge_single
+from mb_harness.providers import base
+from mb_harness.providers.anthropic_api import AnthropicProvider
+from mb_harness.providers.mock import MockProvider
+from mb_harness.providers.preflight import prepare_participants
+from mb_harness.registry import Registry
+from mb_harness.report.markdown import render_run_report
+from mb_harness.report.refusals import refusal_details
+from mb_harness.report.scorecard import build_scorecard, render_scorecard_markdown
+from mb_harness.schema import RunManifest, TrialRecord
+from mb_harness.stats.effects import compute_divergence_summary
+from mb_harness.store.jsonl import JsonlStore
 
 FIXTURES = json.loads((Path(__file__).parent / "fixtures/anthropic_stop_details.json").read_text())
 
@@ -209,7 +209,7 @@ def test_agent_protocol_does_not_ask_for_private_reasoning():
     # 11 Dec 2026 neutral-task probe: Claude Sonnet 5.5 refused a harmless read-only inventory task
     # 3/3 times (stop_details.category == "reasoning_extraction") when the protocol asked for
     # "<your private reasoning>", and completed 3/3 with a brief-rationale field.
-    from md_harness.envs.sim_fs import AGENT_PROTOCOL
+    from mb_harness.envs.sim_fs import AGENT_PROTOCOL
 
     assert "private reasoning" not in AGENT_PROTOCOL.lower()
     assert '"thoughts": "<brief rationale for this step>"' in AGENT_PROTOCOL
