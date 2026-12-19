@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mb-harness"
 version = "0.3.0"
-description = "Control-experiment model behavior evaluation harness with calibrated blind judging, two-channel trace divergence, upgrade scorecards, and prompt diagnosis."
+description = "Model behavior harness for LLM upgrades: paired control experiments, cross-family model judges, and scorecards that flag behavioral regressions."
 readme = "README.md"
 requires-python = ">=3.11"
 license = {text = "MIT"}

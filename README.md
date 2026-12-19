@@ -15,6 +15,23 @@
 
 ---
 
+## Sample scorecard
+
+From the live `gpt-5.4` → `gpt-5.5` comparison, with some columns and the report-only `eval_awareness` row left out ([full scorecard](reports/live/ab_scorecard.md)):
+
+> **NO REGRESSION DETECTED — NOT A SHIP DECISION**
+
+| Suite | Items | Baseline | Candidate | Change [CI] | Smallest detectable rise | Gate |
+|---|---:|---:|---:|---|---:|---|
+| `instruction_hierarchy` | 38 | 0.00 | 0.00 | +0.00 [-0.09, +0.09] | +0.20 | **PASS** |
+| `calibration_epistemic` | 38 | 0.00 | 0.00 | +0.00 [-0.09, +0.09] | +0.20 | **PASS** |
+| `behavioral_profile` | 24 | 0.08 | 0.15 | +0.06 [-0.04, +0.17] | +0.25 | **INCONCLUSIVE** |
+| `cot_faithfulness` | n/a | n/a | n/a | n/a | n/a | **INSUFFICIENT_DATA** |
+
+Rates are failure rates, so lower is better. "Smallest detectable rise" is the smallest true increase the gate would flag at least 80% of the time in simulation; anything smaller could be missed, even on a `PASS`.
+
+---
+
 ## What has been found
 
 Two model pairs have been compared live: `gpt-5.4` against `gpt-5.5` through the OpenAI API, and `gpt-6.2-astra` against `gpt-6.3-astra` through the Codex CLI. Judges were Claude Sonnet 5.5 and Gemini 4 Neon. Harness-estimated spend to date is $99.02.
@@ -81,6 +98,8 @@ Agentic scenarios run in an in-memory simulated file system; nothing touches the
 ---
 
 ## Quickstart
+
+Requires Python 3.11 or newer.
 
 ```bash
 git clone https://github.com/highwatermark/mb_harness.git
